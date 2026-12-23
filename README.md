@@ -17,7 +17,6 @@ The final rule raises **74% fewer alerts**, with about 6 points lower recall.
 Final rule: flag a transaction if it is over 250 between 10 pm and 4 am, or over 700 at any time.
 Build period (rule selection): 17,054 alerts, 31.1% precision, 70.65% recall.
 
-![Fraud monitoring dashboard](images/dashboard_fraud.png)
 
 ## Pipeline
 `raw` (as received) → `clean` (typed, standardised) → `reporting` (masked, flagged), with `quality` holding check results and the data dictionary.
@@ -28,7 +27,6 @@ Build period (rule selection): 17,054 alerts, 31.1% precision, 70.65% recall.
 - **DQ07 failed on every row:** `unix_time` is exactly 7 calendar years behind the transaction time (0 unexplained rows). The cause is unknown; analysis uses the transaction time.
 - **Naming issue:** every merchant name began with `fraud_`, including genuine ones, so the prefix was removed.
 
-![Data quality page](images/dashboard_quality.png)
 
 ## Privacy
 Names, street, birth date and full card number are excluded from the reporting table. Card numbers are replaced by a salted hash, keeping the last 4 digits. The salt is not in this repository.
